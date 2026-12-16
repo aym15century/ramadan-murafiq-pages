@@ -1,0 +1,5 @@
+# GitHub Pages settings for the Ramadan Murafiq website
+title: Ramadan Murafiq
+description: A calm, private companion for Ramadan.
+# index.html is a complete page; privacy.md uses _layouts/page.html
+exclude: [README.md]

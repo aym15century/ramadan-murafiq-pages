@@ -1,0 +1,154 @@
+/* Ramadan Murafiq website: the app's colours (app/src/theme.ts) and its Amiri font. No external requests. */
+@font-face {
+  font-family: "Amiri";
+  src: url("fonts/Amiri-Bold.ttf") format("truetype");
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --emerald: #1F5C4A;
+  --emerald-dark: #123B30;
+  --camel: #C19A6B;
+  --camel-text: #8A6A3F;
+  --sand: #F5EBDC;
+  --gold: #D4AF37;
+  --gold-light: #F0D278;
+  --ink: #2B2B2B;
+  --white: #FFFFFF;
+  --card-border: rgba(193, 154, 107, 0.35);
+  --radius: 16px;
+  --title: "Amiri", Georgia, "Times New Roman", serif;
+  --body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--sand);
+  color: var(--ink);
+  font: 17px/1.6 var(--body);
+}
+a { color: var(--emerald); font-weight: 600; }
+a:hover { color: var(--emerald-dark); }
+img { max-width: 100%; height: auto; display: block; }
+.wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+
+/* Header band, like the app's page header */
+.hero {
+  background: radial-gradient(120% 140% at 25% 30%, var(--emerald) 0%, var(--emerald-dark) 100%);
+  color: var(--white);
+  border-radius: 0 0 28px 28px;
+  padding: 28px 0 56px;
+}
+.nav { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.brand { display: flex; align-items: center; gap: 10px; color: var(--white); text-decoration: none; font-weight: 700; }
+.brand img { width: 36px; height: 36px; border-radius: 9px; }
+.nav-links { display: flex; gap: 18px; flex-wrap: wrap; }
+.nav-links a { color: rgba(255, 255, 255, 0.85); font-weight: 500; text-decoration: none; }
+.nav-links a:hover { color: var(--gold-light); }
+
+.hero-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 40px; align-items: center; margin-top: 44px; }
+.hero-icon { width: 104px; height: 104px; border-radius: 24px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+.hero h1 {
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: clamp(44px, 7vw, 72px);
+  line-height: 1.05;
+  color: var(--gold-light);
+  margin: 22px 0 6px;
+}
+.arabic { font-family: var(--title); font-weight: 700; color: var(--gold); font-size: 34px; line-height: 1.4; text-align: left; }
+.meaning { color: rgba(255, 255, 255, 0.8); font-size: 15px; margin: 0 0 18px; }
+.tagline { font-size: 21px; line-height: 1.5; max-width: 30em; margin: 0 0 26px; }
+.store {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--emerald-dark);
+  border-radius: 999px; padding: 12px 24px; font-weight: 700; text-decoration: none;
+}
+.store.soon { background: rgba(255, 255, 255, 0.12); color: var(--white); border: 1px solid rgba(255, 255, 255, 0.35); }
+.hero-shot { justify-self: center; width: min(300px, 80%); }
+
+/* Phone frame around screenshots */
+.phone {
+  border-radius: 28px;
+  padding: 8px;
+  background: var(--emerald-dark);
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.28);
+}
+.phone img { border-radius: 21px; }
+
+section { padding: 56px 0 8px; }
+h2 {
+  font-family: var(--title);
+  font-weight: 700;
+  font-size: 36px;
+  line-height: 1.2;
+  color: var(--emerald-dark);
+  margin: 0 0 8px;
+}
+.lead { color: var(--camel-text); margin: 0 0 26px; }
+
+.card {
+  background: var(--white);
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius);
+  padding: 20px 22px;
+}
+.features { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+.feature { display: flex; gap: 14px; align-items: flex-start; }
+.feature .emoji { font-size: 26px; line-height: 1.2; }
+.feature p { margin: 0; }
+
+.gallery {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(200px, 230px);
+  gap: 22px;
+  overflow-x: auto;
+  padding: 8px 4px 26px;
+  scroll-snap-type: x mandatory;
+}
+.gallery figure { margin: 0; scroll-snap-align: start; }
+.gallery figcaption { text-align: center; color: var(--camel-text); font-size: 15px; margin-top: 12px; }
+
+.list { list-style: none; margin: 0; padding: 0; }
+.list li { display: flex; gap: 12px; padding: 7px 0; }
+.list li::before { flex: none; width: 22px; text-align: center; }
+.list.lock li::before { content: "🔒"; }
+.list.info li::before { content: "ℹ️"; }
+
+.prayer {
+  margin: 56px 0 0;
+  border: 2px solid var(--gold);
+  border-radius: var(--radius);
+  padding: 24px;
+  text-align: center;
+  font-style: italic;
+  color: var(--emerald-dark);
+  font-size: 18px;
+}
+.prayer span { display: block; font-size: 34px; font-style: normal; }
+
+footer { padding: 40px 0 48px; text-align: center; color: var(--camel-text); font-size: 15px; }
+footer nav { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-bottom: 10px; }
+
+/* Text pages (privacy policy) */
+.page-head { padding: 22px 0 30px; }
+.page-head h1 { font-family: var(--title); font-weight: 700; color: var(--gold-light); font-size: clamp(32px, 5vw, 46px); line-height: 1.15; margin: 26px 0 0; }
+.doc { margin-top: -18px; }
+.doc .card { padding: 28px 30px; }
+.doc h1 { display: none; } /* the title is already in the header */
+.doc h2 { font-size: 28px; margin-top: 28px; }
+.doc h2:first-of-type { margin-top: 8px; }
+
+@media (max-width: 760px) {
+  body { font-size: 16px; }
+  .hero { padding-bottom: 40px; }
+  .hero-grid { grid-template-columns: 1fr; gap: 34px; margin-top: 28px; }
+  .nav-links { display: none; }
+  .tagline { font-size: 19px; }
+  section { padding-top: 44px; }
+  .doc .card { padding: 22px 20px; }
+}
